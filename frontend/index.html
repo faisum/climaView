@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>ClimaView AI Weather</title>
+
+<link rel="stylesheet" href="style.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<h1>ClimaView AI Weather Forecast</h1>
+
+<input type="text" id="city" placeholder="Enter city">
+<button onclick="getWeather()">Check Weather</button>
+
+<div class="card">
+
+<img id="weatherIcon" width="80">
+
+<div id="result"></div>
+
+</div>
+
+<h3>Temperature Trend</h3>
+<canvas id="tempChart"></canvas>
+
+<h3>AI Prediction vs Live Temperature</h3>
+<canvas id="compareChart"></canvas>
+
+<h3>5 Day Forecast</h3>
+<canvas id="forecastChart"></canvas>
+
+<script src="script.js"></script>
+
+</body>
+</html>
