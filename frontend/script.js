@@ -6,7 +6,7 @@ async function getWeather(){
 
 let city=document.getElementById("city").value;
 
-let res=await fetch(`http://127.0.0.1:8000/live_weather?city=${city}`);
+let res=await fetch(`/api/live_weather?city=${city}`);
 
 let data=await res.json();
 

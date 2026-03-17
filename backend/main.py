@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 import requests
 import pickle
 import numpy as np
@@ -12,19 +13,9 @@ from pathlib import Path
 # Create FastAPI app
 app = FastAPI()
 
-# Enable CORS so the frontend (served from a different port) can call this API
-origins = [
-    "http://127.0.0.1:8001",
-    "http://localhost:8001",
-]
-
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=origins,
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+# Mount static files for the frontend
+FRONTEND_PATH = Path(__file__).resolve().parent.parent / "frontend"
+app.mount("/", StaticFiles(directory=str(FRONTEND_PATH), html=True), name="frontend")
 
 # Load ML model (path is computed relative to this file so it works regardless of working directory)
 MODEL_PATH = Path(__file__).resolve().parent.parent / "model" / "weather_model.pkl"
@@ -34,12 +25,12 @@ model = pickle.load(open(MODEL_PATH, "rb"))
 API_KEY = "4d2815ad285d14facc5580cdb84fb65c"
 
 
-@app.get("/")
+@app.get("/api/")
 def home():
     return {"message": "ClimaView AI Weather API"}
 
 
-@app.get("/live_weather")
+@app.get("/api/live_weather")
 def live_weather(city: str):
 
     url = f"https://api.openweathermap.org/data/2.5/weather?q={city}&appid={API_KEY}&units=metric"
