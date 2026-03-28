@@ -1,40 +1,116 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-<title>ClimaView AI Weather</title>
-
-<link rel="stylesheet" href="style.css">
-
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClimaView AI - Weather Forecast</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 
 <body>
+    <div class="wrapper">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">🌦️ ClimaView AI</h1>
+                <p class="subtitle">AI-Powered Weather Intelligence</p>
+            </div>
+        </header>
 
-<h1>ClimaView AI Weather Forecast</h1>
+        <!-- Search Section -->
+        <section class="search-section">
+            <div class="search-container">
+                <input 
+                    type="text" 
+                    id="city" 
+                    placeholder="Search for a city..." 
+                    class="search-input"
+                    onkeypress="if(event.key==='Enter') getWeather()"
+                >
+                <button class="search-btn" onclick="getWeather()">
+                    <span>🔍</span> Search
+                </button>
+            </div>
+        </section>
 
-<input type="text" id="city" placeholder="Enter city">
-<button onclick="getWeather()">Check Weather</button>
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Current Weather Card -->
+            <div class="weather-main" id="weatherMain">
+                <div class="current-city-info">
+                    <h2 id="cityName" class="city-name">Select a City</h2>
+                    <p id="weatherTime" class="weather-time">Current Weather</p>
+                </div>
 
-<div class="card">
+                <div class="current-weather-display">
+                    <div class="temp-display">
+                        <span id="mainTemp" class="main-temperature">--°C</span>
+                        <span id="weatherCondition" class="weather-condition">--</span>
+                    </div>
+                    <div class="feels-like">
+                        <p>Feels Like <span id="feelsLike">--°C</span></p>
+                    </div>
+                </div>
+            </div>
 
-<img id="weatherIcon" width="80">
+            <!-- Weather Details Grid -->
+            <div class="details-grid">
+                <div class="detail-card">
+                    <div class="detail-icon">💧</div>
+                    <div class="detail-info">
+                        <p class="detail-label">Humidity</p>
+                        <p id="humidity" class="detail-value">--%</p>
+                    </div>
+                </div>
 
-<div id="result"></div>
+                <div class="detail-card">
+                    <div class="detail-icon">💨</div>
+                    <div class="detail-info">
+                        <p class="detail-label">Wind Speed</p>
+                        <p id="windSpeed" class="detail-value">-- m/s</p>
+                        <p id="windCategory" class="detail-category">--</p>
+                    </div>
+                </div>
 
-</div>
+                <div class="detail-card">
+                    <div class="detail-icon">🌧️</div>
+                    <div class="detail-info">
+                        <p class="detail-label">Rain Prediction</p>
+                        <p id="rainPred" class="detail-value">--</p>
+                    </div>
+                </div>
 
-<h3>Temperature Trend</h3>
-<canvas id="tempChart"></canvas>
+                <div class="detail-card">
+                    <div class="detail-icon">🤖</div>
+                    <div class="detail-info">
+                        <p class="detail-label">AI Predicted Temp</p>
+                        <p id="aiTemp" class="detail-value">--°C</p>
+                    </div>
+                </div>
+            </div>
 
-<h3>AI Prediction vs Live Temperature</h3>
-<canvas id="compareChart"></canvas>
+            <!-- Temperature Chart -->
+            <div class="chart-section">
+                <h3>Temperature Forecast (Next 4 Hours)</h3>
+                <div class="chart-container">
+                    <canvas id="tempChart"></canvas>
+                </div>
+            </div>
 
-<h3>5 Day Forecast</h3>
-<canvas id="forecastChart"></canvas>
+            <!-- Map Section -->
+            <div class="map-section">
+                <h3>Location Map</h3>
+                <iframe id="map" class="map-frame"></iframe>
+            </div>
+        </main>
 
-<script src="script.js"></script>
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 ClimaView AI. Powered by OpenWeatherMap & Machine Learning</p>
+        </footer>
+    </div>
 
+    <script src="script.js"></script>
 </body>
 </html>
